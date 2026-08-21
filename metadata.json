@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix AP Schemes Portal",
+  "description": "Andhra Pradesh Government Citizen Welfare Schemes Portal and mobile app distribution service with automated Telegram notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

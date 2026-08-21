@@ -1,0 +1,4 @@
+# Netlify Single Page Application (SPA) redirect rules
+/api/submit-scheme   /.netlify/functions/submit-scheme   200
+/api/health          /.netlify/functions/health          200
+/*                   /index.html                         200
