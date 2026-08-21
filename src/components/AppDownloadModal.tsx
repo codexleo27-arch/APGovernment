@@ -63,8 +63,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
     const shareMessage = `*Andhra Pradesh Government Schemes Portal*\n\n` +
       `✅ *Scheme Applied:* ${schemeTitle} (${submissionData.teluguName})\n` +
       `📋 *Application Ref:* ${refId}\n` +
-      `🔢 *Ack No:* ${ackNo}\n` +
-      `👤 *Beneficiary:* ${submissionData.fullName}\n\n` +
+      `🔢 *Ack No:* ${ackNo}\n\n` +
       `📲 *Download Official Android App (APK):*\n${APK_DOWNLOAD_URL}\n\n` +
       `Check eligibility & apply for Super Six schemes (Annadata Sukhibhava, Thalliki Vandanam, Aadabidda Nidhi, Deepam 2.0 & more) online here:\n` +
       `${window.location.origin}`;

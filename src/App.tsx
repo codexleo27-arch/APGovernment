@@ -9,13 +9,13 @@ import {
 import { Header } from './components/Header';
 import { RegistrationStepper } from './components/RegistrationStepper';
 import { EligibilityQuiz } from './components/EligibilityQuiz';
+import { SchemeBannerCarousel } from './components/SchemeBannerCarousel';
 import { SchemeForm } from './components/SchemeForm';
 import { AppDownloadModal } from './components/AppDownloadModal';
 import { ReferenceSlipModal } from './components/ReferenceSlipModal';
 import { Footer } from './components/Footer';
 import { SubmissionApiResponse, SubmissionRecord } from './types';
 import { triggerRegistrationConfetti } from './lib/confetti';
-import cbnPosterImg from './assets/images/cbn_schemes_poster_1787350127197.jpg';
 
 export default function App() {
   const [submissionData, setSubmissionData] = useState<SubmissionRecord | null>(null);
@@ -94,36 +94,8 @@ export default function App() {
 
         {/* Focused Main Container: Progress Stepper, Eligibility Quiz & Scheme Registration */}
         <section className="max-w-2xl mx-auto px-4 -mt-8 relative z-20">
-          {/* Official CM Leadership Poster Banner */}
-          <div
-            id="cm-chandrababu-naidu-poster-banner"
-            className="mb-4 sm:mb-5 rounded-2xl overflow-hidden shadow-lg border border-amber-400/40 bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 text-white relative animate-fade-in-up"
-          >
-            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-slate-900">
-              <img
-                src={cbnPosterImg}
-                alt="Hon'ble Chief Minister Sri Nara Chandrababu Naidu - Government of Andhra Pradesh"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center transform hover:scale-102 transition-transform duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent flex flex-col justify-end p-3.5 sm:p-5">
-                <div className="flex items-center gap-1.5 sm:gap-2 mb-1 flex-wrap">
-                  <span className="bg-amber-400 text-slate-950 text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
-                    సూపర్ సిక్స్ పథకాలు
-                  </span>
-                  <span className="bg-emerald-800/80 text-emerald-100 border border-emerald-500/30 text-[10px] sm:text-xs font-medium px-2 py-0.5 rounded-full">
-                    నవ్యాంధ్ర సంక్షేమ విజన్
-                  </span>
-                </div>
-                <h2 className="text-sm sm:text-lg md:text-xl font-bold text-white tracking-tight drop-shadow-md">
-                  శ్రీ నారా చంద్రబాబు నాయుడు • గౌరవ ముఖ్యమంత్రి
-                </h2>
-                <p className="text-[11px] sm:text-xs text-amber-200/90 font-medium drop-shadow-sm line-clamp-1">
-                  Hon'ble Chief Minister Sri Nara Chandrababu Naidu • Andhra Pradesh Welfare &amp; DBT
-                </p>
-              </div>
-            </div>
-          </div>
+          {/* Dynamic Government Scheme Promotional Image Banner Carousel */}
+          <SchemeBannerCarousel onSelectScheme={handleSchemeSelectedFromQuiz} />
 
           {/* Progress Stepper Bar */}
           <RegistrationStepper
