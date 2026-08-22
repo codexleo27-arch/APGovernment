@@ -1,5 +1,6 @@
 import React from 'react';
-import { X, Printer, Landmark, CheckCircle2, ShieldCheck, Download } from 'lucide-react';
+import { X, Printer, CheckCircle2, ShieldCheck, Download } from 'lucide-react';
+import { APGovtLogo } from './APGovtLogo';
 import { SubmissionRecord } from '../types';
 
 interface ReferenceSlipModalProps {
@@ -30,8 +31,8 @@ export const ReferenceSlipModal: React.FC<ReferenceSlipModalProps> = ({
       >
         {/* Modal Controls Bar */}
         <div className="bg-slate-900 text-white px-5 py-3 flex items-center justify-between no-print">
-          <div className="flex items-center gap-2">
-            <Landmark className="w-4 h-4 text-amber-400" />
+          <div className="flex items-center gap-2.5">
+            <APGovtLogo size="xs" variant="circular" />
             <span className="text-xs font-semibold tracking-wide uppercase">
               Official Registration Acknowledgment
             </span>
@@ -39,7 +40,7 @@ export const ReferenceSlipModal: React.FC<ReferenceSlipModalProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors"
+              className="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
               title="Print Receipt"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -47,7 +48,7 @@ export const ReferenceSlipModal: React.FC<ReferenceSlipModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1 rounded-md transition-colors"
+              className="text-slate-400 hover:text-white p-1 rounded-md transition-colors cursor-pointer"
               aria-label="Close receipt"
             >
               <X className="w-5 h-5" />
@@ -59,8 +60,8 @@ export const ReferenceSlipModal: React.FC<ReferenceSlipModalProps> = ({
         <div id="printable-acknowledgment-slip" className="p-4 sm:p-7 space-y-4 sm:space-y-5 text-slate-800 bg-white">
           {/* Slip Header */}
           <div className="text-center border-b-2 border-slate-800 pb-3 sm:pb-4">
-            <div className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-900 text-white mb-1.5 shadow-xs">
-              <Landmark className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300" />
+            <div className="flex justify-center mb-2">
+              <APGovtLogo size="lg" variant="circular" className="shadow-md" />
             </div>
             <h2 className="text-sm sm:text-base md:text-lg font-black text-slate-900 tracking-tight uppercase">
               Government of Andhra Pradesh

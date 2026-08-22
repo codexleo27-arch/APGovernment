@@ -1,7 +1,12 @@
 import React from 'react';
-import { PhoneCall, ShieldCheck, Landmark } from 'lucide-react';
+import { PhoneCall, ShieldCheck, MessageCircle } from 'lucide-react';
+import { APGovtLogo } from './APGovtLogo';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  onOpenSupport?: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onOpenSupport }) => {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-800/10 shadow-xs">
       {/* Top Govt Bar */}
@@ -11,7 +16,7 @@ export const Header: React.FC = () => {
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
             <span className="truncate">Govt of Andhra Pradesh • ఆంధ్రప్రదేశ్ ప్రభుత్వం</span>
           </div>
-          <div className="flex items-center gap-3 sm:gap-4 text-emerald-200 flex-shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-4 text-emerald-200 flex-shrink-0">
             <a
               href="tel:1902"
               className="flex items-center gap-1 hover:text-white transition-colors"
@@ -21,6 +26,16 @@ export const Header: React.FC = () => {
               <span className="hidden sm:inline">Spandana:</span>
               <strong className="text-white tracking-wider">1902</strong>
             </a>
+            <span className="text-emerald-600">|</span>
+            <button
+              onClick={onOpenSupport}
+              type="button"
+              className="flex items-center gap-1 text-amber-300 hover:text-amber-200 font-semibold transition-colors cursor-pointer"
+              title="Open Live Citizen Help Desk"
+            >
+              <MessageCircle className="w-3 h-3 text-amber-400 flex-shrink-0" />
+              <span>Live Help</span>
+            </button>
             <span className="hidden md:inline text-emerald-600">|</span>
             <div className="hidden md:flex items-center gap-1 text-emerald-300">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -32,14 +47,9 @@ export const Header: React.FC = () => {
 
       {/* Main Navigation Brand */}
       <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          {/* Official Style Emblem Badge */}
-          <div className="relative flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-700 via-emerald-800 to-teal-900 flex items-center justify-center text-white shadow-md shadow-emerald-900/15 border border-emerald-600/30">
-            <Landmark className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300" />
-            <span className="absolute -bottom-0.5 -right-0.5 bg-amber-500 text-slate-950 text-[8px] sm:text-[9px] font-extrabold px-1 rounded-sm tracking-tighter">
-              AP
-            </span>
-          </div>
+        <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+          {/* Official Andhra Pradesh State Emblem Logo */}
+          <APGovtLogo size="md" variant="circular" className="shadow-md" />
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
@@ -56,11 +66,23 @@ export const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Action / Status Badge */}
-        <div className="flex items-center gap-1.5 flex-shrink-0">
+        {/* Action / Status Badge + Live Help quick button on mobile/desktop */}
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSupport}
+            id="header-live-support-btn"
+            className="flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-850 text-white px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold shadow-xs border border-emerald-500/50 cursor-pointer active:scale-95 transition-all"
+            title="Open AP Seva Live Support Desk"
+          >
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <MessageCircle className="w-3.5 h-3.5 text-amber-300" />
+            <span className="font-bold">Live Support</span>
+          </button>
+
           <div
             id="portal-status-badge"
-            className="flex items-center gap-1 sm:gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold shadow-2xs whitespace-nowrap"
+            className="hidden sm:flex items-center gap-1 sm:gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 sm:px-3 py-1.5 rounded-full text-[10px] sm:text-xs font-semibold shadow-2xs whitespace-nowrap"
             title="Official Government of AP Citizen Services Active"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>

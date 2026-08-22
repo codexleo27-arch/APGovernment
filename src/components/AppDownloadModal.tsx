@@ -10,10 +10,10 @@ import {
   Shield,
   Sparkles,
   ArrowDownToLine,
-  Landmark,
   MessageCircle,
   Share2,
 } from 'lucide-react';
+import { APGovtLogo } from './APGovtLogo';
 import { SubmissionRecord } from '../types';
 import { triggerRegistrationConfetti } from '../lib/confetti';
 
@@ -122,19 +122,22 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
       >
         {/* Top Header Banner */}
         <div className="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white p-4 sm:p-6 relative overflow-hidden text-center sm:text-left">
-          <Landmark className="absolute -right-6 -bottom-6 w-28 h-28 text-emerald-700/20 pointer-events-none" />
+          <div className="absolute -right-4 -bottom-4 opacity-15 pointer-events-none">
+            <APGovtLogo size="xl" variant="circular" showBorder={false} />
+          </div>
 
           {/* Close button */}
           <button
             id="modal-close-button"
             onClick={onClose}
-            className="absolute top-3.5 right-3.5 text-emerald-200 hover:text-white bg-emerald-950/40 hover:bg-emerald-950/60 p-1.5 rounded-full transition-colors"
+            className="absolute top-3.5 right-3.5 text-emerald-200 hover:text-white bg-emerald-950/40 hover:bg-emerald-950/60 p-1.5 rounded-full transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
-          <div className="flex items-center justify-center sm:justify-start gap-2 mb-1.5">
+          <div className="flex items-center justify-center sm:justify-start gap-2 mb-2">
+            <APGovtLogo size="xs" variant="circular" />
             <span className="inline-flex items-center gap-1 bg-amber-400 text-slate-950 text-[10px] sm:text-[11px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
               <CheckCircle className="w-3 h-3 text-slate-950" />
               Registration Confirmed

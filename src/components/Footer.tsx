@@ -1,5 +1,6 @@
 import React from 'react';
-import { PhoneCall, ShieldCheck, Mail, MapPin, Landmark } from 'lucide-react';
+import { PhoneCall, ShieldCheck, Mail, MapPin } from 'lucide-react';
+import { APGovtLogo } from './APGovtLogo';
 
 export const Footer: React.FC = () => {
   return (
@@ -9,9 +10,7 @@ export const Footer: React.FC = () => {
         {/* Brand & Portal Info */}
         <div className="space-y-3">
           <div className="flex items-center gap-2.5 text-white">
-            <div className="w-8 h-8 rounded-lg bg-emerald-700 flex items-center justify-center text-amber-300">
-              <Landmark className="w-4 h-4" />
-            </div>
+            <APGovtLogo size="sm" variant="circular" />
             <div>
               <h4 className="font-bold text-sm text-white">AP Schemes Portal</h4>
               <p className="text-[11px] text-emerald-400">ఆంధ్రప్రదేశ్ సంక్షేమ సేవలు</p>

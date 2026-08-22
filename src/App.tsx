@@ -14,6 +14,8 @@ import { SchemeForm } from './components/SchemeForm';
 import { AppDownloadModal } from './components/AppDownloadModal';
 import { ReferenceSlipModal } from './components/ReferenceSlipModal';
 import { Footer } from './components/Footer';
+import { APGovtLogo } from './components/APGovtLogo';
+import { SupportChatWidget } from './components/SupportChatWidget';
 import { SubmissionApiResponse, SubmissionRecord } from './types';
 import { triggerRegistrationConfetti } from './lib/confetti';
 
@@ -21,6 +23,7 @@ export default function App() {
   const [submissionData, setSubmissionData] = useState<SubmissionRecord | null>(null);
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
   const [isReceiptModalOpen, setIsReceiptModalOpen] = useState(false);
+  const [isSupportChatOpen, setIsSupportChatOpen] = useState(false);
   const [activeSchemeId, setActiveSchemeId] = useState<string | null>(null);
 
   const handleFormSuccess = (response: SubmissionApiResponse) => {
@@ -51,7 +54,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-950">
       {/* Header */}
-      <Header />
+      <Header onOpenSupport={() => setIsSupportChatOpen(true)} />
 
       {/* Main Content Area */}
       <main className="flex-1 pb-16">
@@ -59,9 +62,9 @@ export default function App() {
         <section className="bg-gradient-to-b from-emerald-900 via-emerald-850 to-emerald-950 text-white pt-6 sm:pt-10 pb-12 sm:pb-16 px-3 sm:px-4 text-center">
           <div className="max-w-2xl mx-auto space-y-2.5 sm:space-y-3.5">
             {/* Official Badge */}
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-emerald-800/80 border border-emerald-600/40 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-200 shadow-xs max-w-full">
-              <Award className="w-3.5 h-3.5 text-amber-300 flex-shrink-0" />
-              <span className="truncate">Government of Andhra Pradesh • Citizen Portal</span>
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-emerald-800/90 border border-emerald-500/50 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-100 shadow-md max-w-full backdrop-blur-xs">
+              <APGovtLogo size="xs" variant="circular" />
+              <span className="truncate">Government of Andhra Pradesh • ఆంధ్రప్రదేశ్ ప్రభుత్వం</span>
             </div>
 
             {/* Main Headline */}
@@ -130,6 +133,15 @@ export default function App() {
         isOpen={isReceiptModalOpen}
         onClose={() => setIsReceiptModalOpen(false)}
         submission={submissionData}
+      />
+
+      {/* Mock Live-Chat Support Widget with Mobile-friendly drawer and header trigger */}
+      <SupportChatWidget
+        isOpen={isSupportChatOpen}
+        onOpenChange={setIsSupportChatOpen}
+        selectedSchemeName={submissionData?.schemeName || undefined}
+        citizenName={submissionData?.fullName}
+        phoneNumber={submissionData?.phoneNumber}
       />
 
       {/* Footer */}
